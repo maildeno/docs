@@ -5,6 +5,27 @@ All notable changes to Maildeno are documented here. Maildeno follows https://se
 
 Entries are grouped by release date. Where multiple SDKs shipped the same change on the same day, they're listed together under one heading instead of being repeated per SDK; where SDKs shipped different changes on the same day, each gets its own subsection.
 
+== 2026-11-25
+
+**Maildeno Editor** · **Renderer SDKs**
+
+=== Editor
+
+==== Added
+
+* **Full-width buttons.** A new **Full width** switch in a Button’s Layout section stretches the button across its column with a centered label. When enabled, the **Alignment** control is hidden. Full width is a Desktop/Mobile setting, with an overridable mobile value and a **Reset** link. The setting is saved as `props.fullWidth` and `props.mobile.fullWidth`; unused keys are omitted. Full-width buttons appear correctly on the canvas, in Preview and in Saved Rows thumbnails.
+* **HTML import recognises full-width buttons.** A button whose link or painting cell fills its column is imported as a full-width button. If it fills the column only below the template breakpoint, the importer creates a `mobile.fullWidth` override. Fixed-width buttons and buttons centred inside a wider table are not treated as full width. The import report no longer says that a phone-full-width button keeps its normal width, and full-width buttons round-trip through Maildeno's HTML export and import.
+
+=== Renderer
+
+==== Added
+
+* **Full-width button export.** Full-width buttons are exported as block-level links in HTML, MJML and React Email, with their labels centred. Mobile overrides use `display: block !important` or `display: inline-block !important`, as appropriate. HTML and MJML use an Outlook-only, one-cell table to preserve padding, border and fill. Gradient button backgrounds fall back to their solid colour in Outlook. Buttons that are not full width export as before.
+
+==== Fixed
+
+* **Ordinary words no longer split unnecessarily.** The export body now uses `word-break: break-word` and `overflow-wrap: break-word` instead of `word-break: break-all`. Lines therefore wrap at spaces, and a word breaks only when it is wider than the available line. Long URLs, tracking IDs and hashes still stay inside the email. HTML writes both declarations on the body, MJML adds them to its `<mj-style>` base rule, and React Email applies them to the `<Body>` style.
+
 == 2026-11-18
 
 **@maildeno/editor v0.4.23**

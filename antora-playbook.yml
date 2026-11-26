@@ -39,11 +39,11 @@ asciidoc:
     attribute-missing: 'skip'
     figure-caption!: ''
     # ── Versions — bump here on release ──────────────────────────────
-    js-sdk-version: '2.3.2'
-    py-sdk-version: '2.2.2'
-    php-sdk-version: '1.2.2'
-    editor-version: '0.4.23'
-    renderer-version: '0.4.2'
+    js-sdk-version: '2.3.3'
+    py-sdk-version: '2.2.3'
+    php-sdk-version: '1.2.3'
+    editor-version: '0.4.24'
+    renderer-version: '0.4.3'
     template-schema-version: '1.0'
     # ── Runtime floors ───────────────────────────────────────────────
     node-version: '20'

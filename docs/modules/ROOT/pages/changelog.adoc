@@ -5,6 +5,36 @@ All notable changes to Maildeno are documented here. Maildeno follows https://se
 
 Entries are grouped by release date. Where multiple SDKs shipped the same change on the same day, they're listed together under one heading instead of being repeated per SDK; where SDKs shipped different changes on the same day, each gets its own subsection.
 
+== 2026-11-27
+
+**Maildeno Editor**
+
+=== Template import names and Preview fixes
+
+**@maildeno/editor v0.4.25**
+
+==== Fixed
+
+**Importing a template puts its name in the header.** Export → Import JSON replaced the canvas and left the name input as it was, blank on a new template, so the file's `template_name` was read and then dropped. The header now shows it, and a legacy file's `meta.name` the same way. Import HTML had the same gap: the importer read the document's `<title>` as the template name, but the canvas went in through `setJson`, which carries the design only, so the title never reached the input. The header now shows the `<title>`, or `options.templateName` when `handle.importHtml` is given one. A source with no real name leaves the name already in the header alone: a blank or missing `<title>`, and the editor's own placeholders ("Untitled Template", which the JSON export writes for an unnamed template, and "Imported template"). `setJson` still does not rename the template, because the version drawer restores a design through it. The name is not part of the undo history: Ctrl+Z after an import brings the previous canvas back and keeps the new name.
+
+++++
+<br/>
+++++
+
+**The source pane in Preview shows the body background image.** Opening a client in Preview puts the canvas on the left and the generated HTML, run through that client's limits, on the right. The left pane painted the body background colour only, so a template with a **Body Background** image (Styles tab, with the colour set to transparent) showed the image in the generated HTML and not beside it. The pane now paints the image with its size, position and repeat, behind the email and scrolling with it, as the exported `<body>` does. An address with brackets, spaces or quotes in it is quoted, so it loads.
+
+++++
+<br/>
+++++
+
+**The two Preview panes scroll as one.** Each pane was its own scroll container, so reading the canvas against the generated HTML meant scrolling twice and keeping them lined up by hand. While the panes sit side by side (from Tailwind's `lg` breakpoint, where the grid has two columns), scrolling either one moves the other to the same fraction of its own range, so they start together, end together and stay close in between even when the two renderings differ a little in height. The source pane hides its own scrollbar, which leaves one at the right edge, and wheel, touch, keys and dragging that bar all drive both. The panes also stay in step when an image loads and the iframe grows, and when the dark-mode note appears above the generated HTML. Below the breakpoint the panes are stacked, so each keeps its own scrollbar.
+
+++++
+<br/>
+++++
+
+**The generated HTML in Preview is no longer framed in gray.** The right pane renders the email in an iframe as wide as the client's viewport, inside a padded stage. A body colour or image painted the email's own frame and stopped there, so the stage showed its slate gray (near-black in dark mode) around it, where the source pane beside it fills the whole pane. The stage now continues what the email's document paints, read back from the rendered iframe so it follows each client's downgrades and the dark-mode surface the way the email itself does. A plain colour runs on around the email with nothing to see at the join, and the card drops its rounded frame. An image is drawn once for the stage and once inside the email, so the card keeps its frame to show where the email's own copy begins, and a photo or stripes can sit slightly out of step with the stage there. An email with no body background keeps the neutral stage in both modes.
+
 == 2026-11-25
 
 **Maildeno Editor** · **Renderer SDKs**

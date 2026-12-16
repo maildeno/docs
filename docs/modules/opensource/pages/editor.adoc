@@ -107,28 +107,63 @@ const editor: EditorHandle = await init({
 .React
 [source,tsx]
 ----
-import { useEffect, useRef } from "react"
-import { init, type EditorHandle } from "@maildeno/editor/init"
+import { useEffect, useRef } from "react";
+import { init, type EditorHandle } from "@maildeno/editor/init";
 
 export default function Editor() {
-  const container = useRef<HTMLDivElement>(null)
-  const handle = useRef<EditorHandle | null>(null)
+  const container = useRef<HTMLDivElement>(null);
+  const handle = useRef<EditorHandle | null>(null);
 
   useEffect(() => {
-    let cancelled = false
+    let cancelled = false;
 
-    init({ 
-      container: container.current!,
-      onSave: ({ templateId }) => console.log("saved", templateId),
-    })
+    const setup = async () => {
+      try {
+        const editor = await init({
+          container: container.current!,
+          capabilities: {
+            export: ["html", "mjml", 'react', "json"],
+          },
+          onSave: ({ templateId }) => {
+            console.log("Saved", templateId);
+
+            const html = handle.current?.getHtml(); // handle.current?.getReactEmail() or handle.current?.getMjml()
+            console.log("HTML:", html);
+          },
+          onSendTestEmail: async ({ to, subject, html }) => {
+            await fetch("/api/send-test", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ to, subject, html }),
+            });
+          },
+        });
+
+        if (cancelled) {
+          editor.destroy();
+          return;
+        }
+
+        handle.current = editor;
+      } catch (error) {
+        if (!cancelled) {
+          console.error("Failed to initialize Maildeno editor:", error);
+        }
+      }
+    };
+
+    setup();
 
     return () => {
-      cancelled = true
-      handle.current?.destroy()
-    }
-  }, [])
+      cancelled = true;
+      handle.current?.destroy();
+      handle.current = null;
+    };
+  }, []);
 
-  return <div ref={container} />
+  return <div ref={container} />;
 }
 ----
 

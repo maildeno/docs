@@ -5,6 +5,14 @@ All notable changes to Maildeno are documented here. Maildeno follows https://se
 
 Entries are grouped by release date. Where multiple SDKs shipped the same change on the same day, they're listed together under one heading instead of being repeated per SDK; where SDKs shipped different changes on the same day, each gets its own subsection.
 
+== 2026-12-16
+
+**Maildeno Editor** · **Renderer SDKs**
+
+=== Fixed
+
+**Anchor component now respects padding-top and padding-bottom by setting display: inline-block** (inline elements ignore vertical padding)
+
 == 2026-11-27
 
 **Maildeno Editor**

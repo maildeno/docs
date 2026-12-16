@@ -3,7 +3,7 @@
 
 Templates are the central design artefact in Maildeno. Each template has a unique ID, a draft state, and a published state.
 
-image::template-gallery.PNG[Template gallery library showing a grid of email templates,role=center]
+image::template-gallery.png[Template gallery library showing a grid of email templates,role=center]
 
 == Creating a template
 

@@ -53,7 +53,7 @@ asciidoc:
     api-base-url: 'https://api.maildeno.com'
     dashboard-url: 'https://maildeno.com/login'
     site-url: 'https://maildeno.com'
-    support-email: 'support@maildeno.com'
+    support-email: 'nobaseki@maildeno.com'
     editor-repo: 'https://github.com/maildeno/editor'
     renderer-repo: 'https://github.com/maildeno/renderer-js'
     docs-repo: 'https://github.com/maildeno/docs'
